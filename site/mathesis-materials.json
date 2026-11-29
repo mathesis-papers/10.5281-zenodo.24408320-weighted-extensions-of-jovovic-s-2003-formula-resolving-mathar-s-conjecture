@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "mathar-2012-a084261-recurrence",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/mathar-2012-a084261-recurrence",
-  "site_url": "https://papers.trureturing.org/mathar-2012-a084261-recurrence/",
   "doi": "10.5281/zenodo.24408321",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/mathar-2012-a084261-recurrence",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/mathar-2012-a084261-recurrence/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "mathar-2012-a084261-recurrence"
 }
