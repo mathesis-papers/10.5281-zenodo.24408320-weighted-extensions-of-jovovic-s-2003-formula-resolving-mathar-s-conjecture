@@ -1,0 +1,433 @@
+              Weighted extensions of Jovovic’s 2003 formula:
+                     resolving Mathar’s conjecture
+             (OEIS A084261, FORMULA, 30 November 2012)
+
+                         Haobo Ma                                    Wenlin Zhang
+                 ChronoAI Pte Ltd, Singapore               National University of Singapore
+                                                            ChronoAI Pte Ltd, Singapore
+
+                                           8 November 2026
+
+
+                                                Abstract
+        We give an alternative proof of Jovovic’s 2003 exponential generating function and resolve
+     Mathar’s “Conjecture” in OEIS A084261, FORMULA, 30 November 2012, for every integer
+                        ∑⌊n/2⌋ ( n ) n−2k
+     n ≥ 3. For an (t) = k=0 2k     k!t    , the ﬁxed-point-weighted generating function of Fang,
+     Hamaker and Troyka (2020; journal version 2022) yields an explicit polynomial recurrence. A
+     common moment representation also proves the recorded row sums, continued fraction, Hankel
+     product and asymptotic equivalent, the last extending to every ﬁxed real t > 0.
+
+
+1    The conjecture and its proof
+The OEIS entry A084261, introduced by Paul Barry in 2003, records Mathar’s conjecture as a rela-
+tion between four successive terms of the binomial transform of factorial numbers with interpolated
+zeros [1]. The following theorem supplies its full nonnegative-index scope. The later enumeration
+theorem of Fang, Hamaker and Troyka [2, Proposition 4.13 and following example] supplies the
+weighted generating function used in Section 2, but does not state this recurrence. The source gives
+no starting index; n ≥ 3 makes every index in the displayed recurrence nonnegative.
+Theorem 1. For n ∈ N = {0, 1, 2, . . .} put
+                                                   ⌊n/2⌋ (    )
+                                                   ∑        n
+                                           an =                k!.                                   (1)
+                                                   k=0
+                                                            2k
+
+Then a0 = a1 = 1, a2 = 2, and, for every integer n ≥ 3,
+
+                          2an − 4an−1 + (2 − n)an−2 + (n − 2)an−3 = 0.                               (2)
+
+Proof. Deﬁne b2j = j!, b2j+1 = 0 for j ≥ 0, and, for any sequence c, set
+                                          ( )
+                                    ∑
+                                    m
+                                          m
+                       T (c, m) =           ck ,          Tj (m) = T ((bk+j )k≥0 , m).
+                                    k=0
+                                          k
+
+Thus T0 (m) = am . Pascal’s identity, including its zero endpoint terms, gives
+
+                           Tj (m + 1) = Tj (m) + Tj+1 (m)             (m, j ≥ 0).                    (3)
+
+                                                      1
+The seed sequence satisﬁes
+
+                       2bk+3 + 2bk+2 − 3bk+1 − 2bk = k(bk+1 + bk )                   (k ≥ 0).        (4)
+
+Indeed, for k = 2j the two sides are respectively 2(j + 1)! − 2j! = 2j j! and 2j j!. For k = 2j + 1
+they are 2(j + 2)! − 3(j + 1)! = (2j + 1)(j + 1)! and (2j + 1)(j + 1)!.
+   We next use the weighted identity
+                                                        ( )                 ( )
+                                                  ∑
+                                                  m
+                                                         m         ∑m
+                                                                       m
+                               mT1 (m) =                   kbk+1 +       kbk .                       (5)
+                                                  k=0
+                                                         k         k=0
+                                                                       k
+                         ( )                (       )             ( m )
+To see this, use (m − k) m            m
+                         k = (k + 1) k+1 , taking                  m+1    = 0, and reindex:
+                                         ( )                        ( )            ( )
+                         ∑
+                         m
+                                    m        ∑
+                                             m+1
+                                                   m      ∑m
+                                                                m
+                            (m − k)   bk+1 =     j   bj =     j   bj .
+                         k=0
+                                    k        j=1
+                                                   j      j=0
+                                                                j
+            ∑m    ( m)                                                ( m)
+Adding       k=0 k k bk+1 proves (5), also when m = 0. Multiply (4) by k , sum, and use (5). The
+result is
+                          2T3 (m) + 2T2 (m) − (m + 3)T1 (m) − 2T0 (m) = 0.
+By (3),
+
+                                T1 (m) = am+1 − am ,
+                                T2 (m) = am+2 − 2am+1 + am ,
+                                T3 (m) = am+3 − 3am+2 + 3am+1 − am .
+
+Substitution gives 2am+3 − 4am+2 − (m + 1)am+1 + (m + 1)am = 0. Set m = n − 3. The initial
+values follow directly from (1).
+
+    The recurrence and the three initial values determine the sequence uniquely: the coeﬃcient of
+an is the nonzero constant 2. At the ﬁrst two admissible indices it gives a3 = 4 and a4 = 9.
+
+
+2    Generating function and weighted recurrence
+For a scalar t deﬁne the polynomial
+                                                        ⌊n/2⌋ (     )
+                                                        ∑         n
+                                          an (t) =                   k! tn−2k .                      (6)
+                                                        k=0
+                                                                  2k
+
+Its exponential generating function is
+                                   ∑              zn                               ∑ k!z 2k
+                        Ft (z) =         an (t)      = etz B(z),          B(z) =                 .   (7)
+                                   n≥0
+                                                  n!                               k≥0
+                                                                                         (2k)!
+
+This follows by multiplying the two series and comparing coeﬃcients. Fang, Hamaker and Troyka [2,
+Proposition 4.13 and its following example, arXiv v3, p. 16] prove this factorization with t marking
+ﬁxed points in their enumeration of 2143-avoiding involutions. Their interpretation uses their
+involution-containment relation, rather than ordinary permutation pattern containment. The proof
+and example already appear as Theorem 1.7 and Section 4.3 in their 31 August 2020 ﬁrst version.
+The next corollary extracts a diﬀerential recurrence from that known factorization and reproves
+Jovovic’s recorded formula.
+
+                                                              2
+Corollary 2. For every n ≥ 3, as an identity of polynomials in t,
+                     2an (t) − 4t an−1 (t) + (2t2 − n)an−2 (t) + t(n − 2)an−3 (t) = 0.                    (8)
+The initial polynomials are 1, t, t2 + 1. Moreover, for every complex z,
+                                            (    √                  )
+                                          z        π z 2 /4
+                                F1 (z) = e 1 +       ze     erf(z/2) ,                                    (9)
+                                                  2
+                     ∫w
+                          e−u du.
+                             2
+where erf(w) = √2π    0
+
+Proof. The ratio of successive absolute terms in B(z) is |z|2 (k + 1)/((2k + 2)(2k + 1)), which tends
+to zero. Thus B is entire. Comparing its coeﬃcients gives
+                      2B ′′ (z) − zB ′ (z) − 2B(z) = 0,               B(0) = 1,     B ′ (0) = 0.         (10)
+For the coeﬃcient of z 2k , the ﬁrst term is 2(k + 1)!/(2k)!, while the other two together are (2k +
+2)k!/(2k)!; all odd coeﬃcients vanish. Substitute B = e−tz Ft to obtain
+                                  2Ft′′ − (4t + z)Ft′ + (2t2 + tz − 2)Ft = 0.
+For m ≥ 1 its coeﬃcient of z m /m! is
+                  2am+2 (t) − 4t am+1 (t) + (2t2 − 2 − m)am (t) + tm am−1 (t) = 0.
+Set m = n − 2 to get (8). The∫ constant coeﬃcient also gives 2a2 (t) − 4t a1 (t) + (2t2 − 2)a0 (t) = 0.
+    For (9), set G(z) = ez /4 0z e−u /4 du and C(z) = 1 + zG(z)/2. The identity G′ = zG/2 + 1
+                           2          2
+
+
+yields
+                 C ′ = (1/2 + z 2 /4)G + z/2,   C ′′ = (3z/4 + z 3 /8)G + 1 + z 2 /4.
+Consequently 2C ′′ − zC ′ − 2C = 0, C(0) = 1, and C ′ (0) = 0.∫ The diﬀerential equation determines
+                                                                             √
+successive Taylor coeﬃcients uniquely, so C = B. Finally, 0z e−u /4 du = π erf(z/2). Equation
+                                                                    2
+
+
+(9) recovers Jovovic’s formula in the OEIS entry, dated 25 September 2003 [1].
+
+
+3    Moment consequences: row sums, Hankel determinants and
+     fractions
+The same weighted family has a positive moment representation:
+                                        ∫
+                                              (t + x)n |x|e−x dx
+                                                             2
+                             an (t) =                                   (n ≥ 0, t ∈ R).                  (11)
+                                          R
+
+Indeed the measure has total mass one and its odd moments vanish. Its 2kth moment is
+                                                  ∫ ∞
+                                                        uk e−u du = k!.
+                                                   0
+
+Expansion of (t + x)n proves (11).
+Corollary 3. The row polynomial of OEIS A161556 is an (t); in particular its row sum is an (1).
+For the array T (n, j), with 0 ≤ j ≤ n,
+                             {(n)
+                                      ((n − j)/2)!,      n − j even,       ∑
+                                                                           n
+                T (n, j) =        j
+                                                                                  T (n, j)tj = an (t).
+                                 0,                      n − j odd,        j=0
+
+Its column exponential generating function is z j B(z)/j!.
+
+                                                            3
+Proof. Substitute j = n − 2k in the row sum. For the column, put n = j + 2k:
+                                          (          )
+                                            j + 2k k!z j+2k    z j k!z 2k
+                                                             =            .
+                                               j   (j + 2k)!   j! (2k)!
+
+This also gives the exponential Riordan description [B(z), z] in A161556 [3].
+
+Corollary 4. For every real t and n ≥ 0,
+                                                                           n ⌈ ⌉n+1−r
+                                                                           ∏  r
+                            Hn (t) := det(ai+j (t))0≤i,j≤n =                                     > 0.             (12)
+                                                                           r=1
+                                                                                    2
+
+The ordinary generating series, interpreted formally, is
+                ∑                                                                                          ⌈ ⌉
+                                                             1                                              r
+                      an (t)z n =                                                            ,      βr =      .   (13)
+                                                                  β1 z 2                                    2
+                n≥0
+                                    1 − tz −
+                                                                           β2 z 2
+                                                  1 − tz −
+                                                                               β3 z 2
+                                                             1 − tz −
+                                                                            1 − tz − · · ·
+At t = 1, (13) is Hanna’s 17 January 2006 fraction in A084261; (12) is the product in A137704.
+The bivariate version of (13) is the fraction in A161556.
+                (α)
+Proof. Write Lm for the Laguerre polynomial with Rodrigues formula
+
+                                              u−α eu dm −u m+α
+                              L(α)
+                               m (u) =                 (e u    ),                       α = 0, 1.
+                                               m! dum
+Its leading coeﬃcient is (−1)m /m!. For j < m, integration by parts m times gives
+                                            ∫ ∞
+                                                   uα+j e−u L(α)
+                                                             m (u) du = 0.
+                                              0
+
+All boundary terms vanish since the diﬀerentiated factor has a zero of suﬃcient order at zero and
+exponential decay at inﬁnity. For j = m the same calculation gives (−1)m Γ(m+α+1). Multiplying
+by the leading coeﬃcient therefore gives
+                                    ∫ ∞
+                                                                           Γ(m + α + 1)
+                                          uα e−u (L(α)   2
+                                                   m (u)) du =                          .
+                                    0                                          m!
+These normalizations agree with the standard Laguerre conventions [5, Sections 18.3 and 18.5].
+Thus the monic polynomials orthogonal for |x|e−x dx are
+                                                2
+
+
+
+
+                  P2m (x) = (−1)m m!L(0) 2
+                                     m (x ),                      P2m+1 (x) = (−1)m m!xL(1) 2
+                                                                                        m (x ).
+
+Their squared norms are respectively h2m = (m!)2 and h2m+1 = m!(m + 1)!. For the measure
+translated by t, use Qr (y) = Pr (y − t). The monic change of basis from 1, y, . . . , y n to Q0 , . . . , Qn
+                                                                                ∏
+is triangular with determinant one. Consequently its moment determinant is nr=0 hr . Since h0 =
+                                                   ∏n
+1 and hr /hr−1 = ⌈r/2⌉, this is (12). It equals k=0 ⌊(k + 2)/2⌋n−k , the product recorded in
+A137704 [4].
+    Orthogonality and parity give the three-term relation
+
+                                    yQr = Qr+1 + tQr + βr Qr−1                      (r ≥ 0),
+
+                                                              4
+where Q−1 = 0 and β0 = 0. Indeed all coeﬃcients below Qr−1 vanish by orthogonality; the diagonal
+coeﬃcient before translation is zero by parity, and the coeﬃcient of Qr−1 is hr /hr−1 by symmetry
+of multiplication by y in the inner product. The coeﬃcient of Q0 in y n Q0 is an (t). Expanding the
+relation repeatedly expresses it as a sum over nonnegative paths of length n from height zero to
+zero: an up step has weight one, a level step weight t, and a down step from height r weight βr .
+If Mr (z) counts paths at or above height r that start and ﬁnish at r, decomposition at their ﬁrst
+return gives
+                                 Mr = 1 + tzMr + βr+1 z 2 Mr+1 Mr .
+Solving successively for Mr proves (13) for M0 . For each ﬁxed coeﬃcient only ﬁnitely many heights
+occur, so the inﬁnite fraction is well-deﬁned as a formal power series.
+
+    The shift of every diagonal coeﬃcient by t is also the general binomial-transform rule proved
+by Barry [6, Proposition 4]. His Proposition 22 and its following weighted formula, pp. 17–18,
+give the same even-index transform rule for a sequence with a known Stieltjes fraction; thus that
+transformation rule is prior work as well.
+    In particular the Hankel product is independent of t. The ordinary series at t = 1 has radius
+zero: a2m (1) ≥ m!. Thus (13) asserts formal coeﬃcient identities, not convergence of a power series
+near zero. Also a′n (t) = nan−1 (t) follows by diﬀerentiating (7), so this is an Appell family.
+
+
+4    The asymptotic formula and its weighted extension
+Corollary 5. For each ﬁxed real t > 0, as n → ∞ through all integers,
+                                   √ ( )n/2         (            )
+                                     πn n             √       t2
+                          an (t) ∼              exp t 2n −         .                                (14)
+                                     2    2e                   2
+
+At t = 1 this is Rousseau’s 14 March 2006 formula in A084261. Fang, Hamaker and Troyka repro-
+duce its even-index specialization in Table 2, arXiv v3, p. 17, explicitly attributing it to OEIS [2].
+                                                                                            ∫
+Proof. Split (11) into positive and negative x. The positive
+                                                           √     part is In = 0∞ xeϕn (x) dx, with
+ϕn (x) = n log(t + x) − x2 . Its unique maximum is at r = ( t2 + 2n − t)/2, satisfying n = 2r(r + t).
+For ﬁxed y, Taylor expansion at r gives
+
+                                      ϕn (r + y) − ϕn (r) −→ −2y 2 .
+
+Since ϕ′′n (x) = −n/(t + x)2 − 2 ≤ −2 on x ≥ 0, the diﬀerence is at most −y 2 . For r ≥ 1, the
+integrand after putting x = r + y and dividing by reϕn (r) is bounded by (1 + |y|)e−y on y ≥ −r,
+                                                                                     2
+
+
+and is zero otherwise. Dominated convergence therefore gives
+                                                              √
+                                            In ∼ reϕn (r) π/2.                                      (15)
+                                                                               ∫
+     The absolute value of the negative part is bounded by Jn = 0∞ x|t − x|n e−x dx. The interval
+                                                                                                2
+
+
+[0, t] contributes at most tn+2 /2 = o(In ). For large n and t ≤ x ≤ 2r,
+                                  (         )n          (               )
+                                      x−t                       2nt
+                                                 ≤ exp −                    −→ 0.
+                                      x+t                      2r + t
+Thus that interval contributes o(In ) as well. For x ≥ 2r, |x − t| ≤ x + t and the concavity bound
+gives                ∫                         ∫
+                        ∞                               ∞
+                                                            (r + y)e−y dy = o(reϕn (r) ).
+                                                                        2
+                            xeϕn (x) dx ≤ eϕn (r)
+                       2r                           r
+
+
+                                                        5
+                                                                                  √
+Consequently Jn = o(In ), for either parity of n. Finally, writing q =                n/2, expansion of the
+displayed value of r gives
+
+                                                          n    n n   √    t2
+          r = q − t/2 + t2 /(8q) + O(q −3 ),   ϕn (r) =     log − + t 2n − + O(n−1/2 ).
+                                                          2    2 2        2
+Substitution in (15) proves (14).
+
+    The condition t > 0 is essential for this one-sided leading term. At t = 0, a2m (0) = m! and
+a2m+1 (0) = 0; these exact values are not asserted to satisfy (14). For negative t, the polynomial
+identity an (−t) = (−1)n an (t) gives the corresponding signed formula.
+
+Corollary 6. Let cn count the 2143-I-avoiding involutions on n elements with each ﬁxed point
+independently assigned either of two signs, summing over all sign imbalances. Then cn = an (2),
+c0 = 1, c1 = 2, c2 = 5, and for n ≥ 3,
+
+                       2cn − 8cn−1 + (8 − n)cn−2 + 2(n − 2)cn−3 = 0.
+               √                      √
+Moreover cn ∼ ( πn/2)(n/(2e))n/2 exp(2 2n − 2).
+
+Proof. An involution with j ﬁxed points has 2j sign assignments. Use the ﬁxed-point interpretation
+of an (t) and substitute t = 2 in Corollaries 2 and 5. This specializes the clan interpretation noted
+by Fang, Hamaker and Troyka [2, Section 5.1]; no individual sign imbalance is ﬁxed.
+
+
+5      Coverage and veriﬁcation
+The FORMULA ﬁeld of A084261 contains several statements. Their relation to this note is recorded
+below; distinct formulas are not conﬂated with the recurrence conjecture.
+
+    Source item                                    Coverage
+    Inclusive even-index factorial sum             Deﬁnition (1); prior enumeration proved by Fang–
+                                                   Hamaker–Troyka (2020, 2022).
+    Parity-ﬁltered sum                             Same sum, with odd summands zero; the parity se-
+                                                   quence b makes the convention explicit.
+    Mathar’s 2012 recurrence                       Proved for all n ≥ 3 in Theorem 1.
+    Jovovic’s 25 September 2003 EGF                Reproved in Corollary 2; earlier formula credited.
+    Hanna’s 17 January 2006 fraction               Proved in Corollary 4; earlier formula credited; prior
+                                                   transform proof Barry (2009), Proposition 22.
+    Rousseau’s 14 March 2006 asymptotic            Proved for all indices in Corollary 5, extended to t > 0;
+                                                   earlier formula credited.
+    Barry’s 11 April 2010 row-sum and Hankel       Proved in Corollaries 3 and 4; earlier entries credited.
+    comments
+    Fang–Hamaker–Troyka’s weighted EGF             Reproved; prior proof Fang–Hamaker–Troyka (2020;
+                                                   2022), Proposition 4.13 in v3.
+    A161556 row/column formulas and bivariate      Proved in Corollaries 3 and 4.
+    fraction
+    A161556 displayed production matrix; links     Not covered.
+    A155856, A156367
+    A137704 product and aerated-factorial Hankel   Proved in Corollary 4, including t = 0.
+    description
+    A137704: aerated A003319; Kotesovec’s 2024     Not covered.
+    determinant asymptotic
+
+
+                                                    6
+  A002896 lattice-walk formulas (linked beside   Not covered; this is a diﬀerent sequence.
+  Rousseau’s asymptotic)
+  Fang–Hamaker–Troyka’s other pattern classes    Not covered.
+  and open directions
+  Fang–Hamaker–Troyka, Section 5.1: two signs    Prior interpretation cited; recurrence and asymptotic
+  on ﬁxed points                                 consequences proved in Corollary 6.
+  Weighted recurrence, moment positivity and     Proved consequences; not posed as conjectures in
+  Appell identity                                A084261.
+
+    The word “Proved” in the table applies to formulas actually stated in the indicated entries. The
+weighted extensions are additional consequences, not refutations or answers to unposed questions.
+    The Lean declaration D5.S1.Recurrence.MatharA084261.result proves exactly (1)–(2) for all
+natural n ≥ 3, with integer arithmetic in the recurrence. The generating-function identities and the
+polynomial recurrence, moment consequences and asymptotics have the written proofs above; those
+claims are distinct from this declaration. The accompanying Python checker compares the deﬁning
+sum with the recurrence for 0 ≤ n ≤ 880, and tests (8) for t ∈ {−2, −1, 0, 1, 2} and 3 ≤ n ≤ 120
+using exact integers. It also checks row polynomials, the Appell identity, ﬁnite continued-fraction
+coeﬃcients and Hankel determinants. These ﬁnite checks complement the universal proofs; the
+asymptotic claim rests on its written argument. The source package contains this text, the PDF,
+metadata and the exact checker with its expected output and rebuild instructions.
+
+
+References
+[1] The OEIS Foundation Inc., A084261: A binomial transform of factorial numbers. Entry by
+    Paul Barry, 26 May 2003; exponential generating function by Vladeta Jovovic, 25 September
+    2003; recurrence conjecture by R. J. Mathar, 30 November 2012. https://oeis.org/A084261.
+    Accessed 8 November 2026.
+[2] Jonathan J. Fang, Zachary Hamaker and Justin M. Troyka, On pattern avoidance in matchings
+    and involutions, Electronic Journal of Combinatorics 29(1) (2022), P1.39, published 25 Febru-
+    ary 2022. https://doi.org/10.37236/10155. First version: arXiv:2009.00079v1, 31 August
+    2020, Theorem 1.7 and Section 4.3. Version 3, 12 January 2022, Section 4.3, Proposition 4.13
+    and following example, p. 16; Table 2, p. 17. https://arxiv.org/abs/2009.00079v3.
+                                                                        √          2
+[3] The OEIS Foundation Inc., A161556: Exponential Riordan array [1+( π/2)xex /4 erf(x/2), x].
+    Entry by Paul Barry, 13 June 2009. https://oeis.org/A161556. Accessed 8 November 2026.
+[4] The OEIS Foundation Inc., A137704: Hankel transform of aerated factorial numbers. Entry
+    by Paul Barry, 7 February 2008; asymptotic formula by Vaclav Kotesovec, 20 January 2024.
+    https://oeis.org/A137704. Accessed 8 November 2026.
+[5] NIST Digital Library of Mathematical Functions, Chapter 18, Orthogonal Polynomials, Sec-
+    tions 18.3 and 18.5. https://dlmf.nist.gov/18.3; https://dlmf.nist.gov/18.5. Accessed
+    8 November 2026.
+[6] Paul Barry, Continued Fractions and Transformations of Integer Sequences, Journal of Integer
+    Sequences 12 (2009), Article 09.7.6, Propositions 4 and 22, pp. 5–6 and 17–18. Published 4
+    November 2009. https://cs.uwaterloo.ca/journals/JIS/VOL12/Barry3/barry93.pdf.
+
+© 2026 Haobo Ma and Wenlin Zhang. Licensed under Creative Commons Attribution 4.0 International (CC
+BY 4.0). https://creativecommons.org/licenses/by/4.0/
+
+
+                                                  7
+
